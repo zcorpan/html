@@ -112370,7 +112370,8 @@ location.href = '#foo';</code></pre>
    data-x="she-document-state">document state</span>'s <span
    data-x="document-state-history-policy-container">history policy container</span>,
    <var>sourceSnapshotParams</var>'s <span data-x="source-snapshot-params-policy-container">source
-   policy container</span>, null, and <var>responsePolicyContainer</var>.</p></li>
+   policy container</span>, null, <var>responsePolicyContainer</var>, and
+   <var>navigable</var>.</p></li>
 
    <li>
     <p>If <var>navigable</var>'s <span data-x="nav-container">container</span> is an

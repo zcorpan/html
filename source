@@ -17829,8 +17829,8 @@ data-x="rel-preload">preload</span>; <span data-x="attr-link-as">as</span>=font<
 
   <div algorithm>
   <p>To <dfn>process early hint headers</dfn> given a <span
-  data-x="concept-response">response</span> <var>response</var> and an <span>environment</span>
-  <var>reservedEnvironment</var>:</p>
+  data-x="concept-response">response</span> <var>response</var>, an <span>environment</span>
+  <var>reservedEnvironment</var>, and a <span>navigable</span> <var>navigable</var>:</p>
 
   <p class="note">Early-hint `<code data-x="http-link">Link</code>` headers are always processed
   before `<code data-x="http-link">Link</code>` headers from the final <span
@@ -17842,7 +17842,8 @@ data-x="rel-preload">preload</span>; <span data-x="attr-link-as">as</span>=font<
   <ol>
    <li>
     <p>Let <var>earlyPolicyContainer</var> be the result of <span>creating a policy container from
-    a fetch response</span> given <var>response</var> and <var>reservedEnvironment</var>.</p>
+    a fetch response</span> given <var>response</var>, <var>reservedEnvironment</var>, and
+    <var>navigable</var>.</p>
 
     <p class="note">This allows the early hint <span data-x="concept-response">response</span> to
     include a <span>Content Security Policy</span> which would be <span data-x="enforce the
@@ -112027,8 +112028,9 @@ location.href = '#foo';</code></pre>
       <ol>
        <li><p>If <var>commitEarlyHints</var> is null, then set <var>commitEarlyHints</var> to the
        result of <span data-x="process early hint headers">processing early hint headers</span>
-       given <var>earlyResponse</var> and <var>request</var>'s <span
-       data-x="concept-request-reserved-client">reserved client</span>.</p></li>
+       given <var>earlyResponse</var>, <var>request</var>'s <span
+       data-x="concept-request-reserved-client">reserved client</span>, and
+       <var>navigable</var>.</p></li>
       </ol>
 
       <p>Let <var>processResponse</var> be the following algorithm given a <span

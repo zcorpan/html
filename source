@@ -111444,11 +111444,11 @@ location.href = '#foo';</code></pre>
        <li><p>the result of <span data-x="check a navigation response's adherence to
        `X-Frame-Options`">checking a navigation response's adherence to
        `<code>X-Frame-Options</code>`</span> given <var>navigationParams</var>'s <span
-       data-x="navigation-params-response">response</span>, <var>navigable</var>,
-       <var>navigationParams</var>'s <span data-x="navigation-params-policy-container">policy
-       container</span>'s <span data-x="policy-container-csp-list">CSP list</span>, and
-       <var>navigationParams</var>'s <span data-x="navigation-params-origin">origin</span> is
-       false,</p></li>
+       data-x="navigation-params-response">response</span>, <var>navigable</var>, the result of
+       <span data-x="parse-response-csp">parsing a response's Content Security Policies</span>
+       given <var>navigationParams</var>'s <span
+       data-x="navigation-params-response">response</span>, and <var>navigationParams</var>'s
+       <span data-x="navigation-params-origin">origin</span> is false,</p></li>
       </ul>
 
       <p>then:</p>

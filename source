@@ -49685,12 +49685,18 @@ interface <dfn interface>HTMLFormElement</dfn> : <span>HTMLElement</span> {
   <div algorithm>
   <p>The <dfn attribute for="HTMLFormElement"><code data-x="dom-form-elements">elements</code></dfn>
   IDL attribute must return an <code>HTMLFormControlsCollection</code> rooted at the
-  <code>form</code> element's <span>root</span>, whose filter matches <span
+  <code>form</code> element's <span>shadow-including root</span>, whose filter matches <span
   data-x="category-listed">listed elements</span> whose <span>form owner</span> is the
   <code>form</code> element, with the exception of <code>input</code> elements whose <code
   data-x="attr-input-type">type</code> attribute is in the <span
   data-x="attr-input-type-image">Image Button</span> state, which must, for historical reasons, be
-  excluded from this particular collection.</p>
+  excluded from this particular collection. Unlike other collections, it considers the
+  <span data-x="shadow-including descendant">shadow-including descendants</span> of its root, and
+  its nodes are sorted in <span>shadow-including tree order</span>.</p>
+
+  <p class="note">A <span>form owner</span> can be in a <span>shadow tree</span> of a <span>shadow
+  host</span> that its <span>form-associated element</span> refers to through the <span>shadow
+  root</span>'s <span>reference target</span>.</p>
   </div>
 
   <div algorithm>
@@ -50173,8 +50179,8 @@ interface <dfn interface>HTMLLabelElement</dfn> : <span>HTMLElement</span> {
   <div algorithm>
   <p><span data-x="category-label">Labelable elements</span> and all <code>input</code> elements
   have a <span>live</span> <code>NodeList</code> object associated with them that represents the
-  list of <code>label</code> elements, in <span>tree order</span>, whose <span>labeled
-  control</span> is the element in question. The <dfn attribute
+  list of <code>label</code> elements, in <span>shadow-including tree order</span>, whose
+  <span>labeled control</span> is the element in question. The <dfn attribute
   for="HTMLInputElement,HTMLButtonElement,HTMLSelectElement,HTMLTextAreaElement,HTMLOutputElement,HTMLProgressElement,HTMLMeterElement"><code
   data-x="dom-lfe-labels">labels</code></dfn> IDL attribute of <span
   data-x="category-label">labelable elements</span> that are not <span data-x="form-associated
@@ -64898,7 +64904,7 @@ control.setSelectionRange(oldStart + prefix.length, oldEnd + prefix.length, oldD
 
   <ol>
    <li><p>Let <var>controls</var> be a list of all the <span
-   data-x="category-submit">submittable elements</span> whose <span>form owner</span> is <var>form</var>, in <span>tree order</span>.</p></li>
+   data-x="category-submit">submittable elements</span> whose <span>form owner</span> is <var>form</var>, in <span>shadow-including tree order</span>.</p></li>
 
    <li><p>Let <var>invalid controls</var> be an initially empty list of elements.</p></li>
 
@@ -65405,8 +65411,8 @@ fur
 
   <div algorithm>
   <p>A <code>form</code> element's <dfn>default button</dfn> is the first <span
-  data-x="concept-submit-button">submit button</span> in <span>tree order</span> whose <span>form
-  owner</span> is that <code>form</code> element.</p>
+  data-x="concept-submit-button">submit button</span> in <span>shadow-including tree order</span>
+  whose <span>form owner</span> is that <code>form</code> element.</p>
   </div>
 
   <div algorithm>
@@ -65949,7 +65955,7 @@ fur
    <li><p>Set <var>form</var>'s <span>constructing entry list</span> to true.</p></li>
 
    <li><p>Let <var>controls</var> be a list of all the <span
-   data-x="category-submit">submittable elements</span> whose <span>form owner</span> is <var>form</var>, in <span>tree order</span>.</p></li>
+   data-x="category-submit">submittable elements</span> whose <span>form owner</span> is <var>form</var>, in <span>shadow-including tree order</span>.</p></li>
 
    <li><p>Let <var>entry list</var> be a new empty <span>entry list</span>.</p></li>
 
@@ -67068,8 +67074,8 @@ interface <dfn interface>HTMLDetailsElement</dfn> : <span>HTMLElement</span> {
 
     <li><p>Otherwise, if the element is a <span>labeled control</span>, then the <span
     data-x="command-facet-Label">Label</span> is the <span>descendant text content</span> of the
-    first <code>label</code> element in <span>tree order</span> whose <span>labeled control</span>
-    is the element in question. (In JavaScript terms, this is given by <code
+    first <code>label</code> element in <span>shadow-including tree order</span> whose
+    <span>labeled control</span> is the element in question. (In JavaScript terms, this is given by <code
     data-x="">element.labels[0].textContent</code>.)</p></li>
 
     <li><p>Otherwise, if the <code data-x="attr-input-value">value</code> attribute is present, then
@@ -67220,8 +67226,8 @@ interface <dfn interface>HTMLDetailsElement</dfn> : <span>HTMLElement</span> {
   <div algorithm>
   <p>The <span data-x="command-facet-Label">Label</span> of the command depends on the element. If
   the element is a <span>labeled control</span>, the <span>descendant text content</span> of the
-  first <code>label</code> element in <span>tree order</span> whose <span>labeled control</span> is
-  the element in question is the <span data-x="command-facet-Label">Label</span> (in JavaScript
+  first <code>label</code> element in <span>shadow-including tree order</span> whose <span>labeled
+  control</span> is the element in question is the <span data-x="command-facet-Label">Label</span> (in JavaScript
   terms, this is given by <code data-x="">element.labels[0].textContent</code>).
   Otherwise, the <span data-x="command-facet-Label">Label</span> is the element's <span>descendant
   text content</span>.</p>
@@ -83551,7 +83557,7 @@ Demos:
      <var>results</var>.</p></li>
     </ol>
 
-   <li><p>Sort <var>results</var> in <span>tree order</span>.</p></li>
+   <li><p>Sort <var>results</var> in <span>shadow-including tree order</span>.</p></li>
 
    <li><p>Return <var>results</var>.</p></li>
   </ol>

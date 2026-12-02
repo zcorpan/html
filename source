@@ -5915,7 +5915,8 @@ a.setAttribute('href', 'https://example.com/'); // change the content attribute 
    <li><p>Let <var>unresolvedTargets</var> be « ».</p></li>
 
    <li>
-    <p>If <span>this</span> has an <span>explicitly set <var>attr</var>-elements</span>:</p>
+    <p>If <span>this</span> has an <span>explicitly set <var>attr</var>-elements</span> which is
+    not null:</p>
 
     <ol>
      <li>

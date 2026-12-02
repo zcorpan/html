@@ -16424,13 +16424,17 @@ interface <dfn interface>DOMStringMap</dfn> {
     <p>If <var>element</var>'s <span>attached internals</span> is non-null:</p>
 
     <ol>
-     <li><p>If <var>element</var>'s <span>attached internals</span>'s <span
-     data-x="get the resolved attribute target element">get the resolved <var>stateOrProperty</var>
-     target element</span> exists, then return the result of running it.</p></li>
+     <li><p>If <code>ElementInternals</code> has a <span>reflected IDL attribute</span> of type
+     <code data-x=""><span>Element</span>?</code> whose <span>reflected content attribute
+     name</span> is <var>stateOrProperty</var>, then return <var>element</var>'s <span>attached
+     internals</span>'s <span data-x="get the resolved attribute target element">resolved
+     <var>stateOrProperty</var> target element</span>.</p></li>
 
-     <li><p>If <var>element</var>'s <span>attached internals</span>'s <span
-     data-x="get the resolved attribute target elements">get the resolved <var>stateOrProperty</var>
-     target elements</span> exists, then return the result of running it.</p></li>
+     <li><p>If <code>ElementInternals</code> has a <span>reflected IDL attribute</span> of type
+     <code data-x="">FrozenArray&lt;<span>Element</span>&gt;?</code> whose <span>reflected content
+     attribute name</span> is <var>stateOrProperty</var>, then return <var>element</var>'s
+     <span>attached internals</span>'s <span data-x="get the resolved attribute target
+     elements">resolved <var>stateOrProperty</var> target elements</span>.</p></li>
     </ol>
     <!-- We check these first as they end up being redundantly stored in element's internal content
          attribute map with an empty string value. -->

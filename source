@@ -5773,7 +5773,8 @@ a.setAttribute('href', 'https://example.com/'); // change the content attribute 
   </div>
 
   <div algorithm>
-  <p>For a <span>reflected target</span>, the rules to <dfn export
+  <p>For a <span>reflected target</span>, the rules to <span
+  id="attr-associated-element"></span><dfn export
   data-x="get the unresolved attribute target element">get the unresolved <var>attr</var> target
   element</dfn>, where <var>attr</var> is a <span>single-element reference</span> attribute,
   are:</p>
@@ -5897,7 +5898,8 @@ a.setAttribute('href', 'https://example.com/'); // change the content attribute 
   </div>
 
   <div algorithm>
-  <p>For a <span>reflected target</span>, the rules to <dfn export
+  <p>For a <span>reflected target</span>, the rules to <span
+  id="attr-associated-elements"></span><dfn export
   data-x="get the unresolved attribute target elements"
   id="unresolved-attribute-target-elements">get the unresolved <var>attr</var> target
   elements</dfn>, where <var>attr</var> is a <span>set of element references</span> attribute,

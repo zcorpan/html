@@ -153891,7 +153891,9 @@ document.body.appendChild(text);
         <ol>
          <li><p>Append "<code data-x=""> shadowrootreferencetarget=&quot;</code>".</p></li>
 
-         <li><p>Append <var>shadow</var>'s <span>reference target</span>.</p></li>
+         <li><p>Append <var>shadow</var>'s <span>reference target</span>, <span
+         data-x="escaping a string">escaped as described below</span> in <i>attribute
+         mode</i>.</p></li>
 
          <li><p>Append "<code data-x="">&quot;</code>".</p></li>
         </ol>

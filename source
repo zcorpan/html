@@ -80558,8 +80558,9 @@ customElements.define("x-foo", class extends HTMLElement {
      <li><p><span>Reset the form owner</span> of <var>element</var>. If <var>element</var> is
      associated with a <code>form</code> element, then
      <span>enqueue a custom element callback reaction</span> with <var>element</var>, callback
-     name "<code data-x="">formAssociatedCallback</code>", and « the associated <code>form</code>
-     ».</p></li>
+     name "<code data-x="">formAssociatedCallback</code>", and « the result of <span
+     data-x="dom-retarget">retargeting</span> the associated <code>form</code> against
+     <var>element</var> ».</p></li>
 
      <li><p>If <var>element</var> is <span data-x="concept-fe-disabled">disabled</span>, then
      <span>enqueue a custom element callback reaction</span> with <var>element</var>, callback name
@@ -80651,8 +80652,9 @@ customElements.define("x-foo", class extends HTMLElement {
 
    <li><p>When the user agent <span data-x="reset the form owner">resets the form owner</span> of a
    <span>form-associated custom element</span> and doing so changes the form owner, its <code
-   data-x="">formAssociatedCallback</code> is called, given the new form owner (or null if no owner)
-   as an argument.</p></li>
+   data-x="">formAssociatedCallback</code> is called, given the result of <span
+   data-x="dom-retarget">retargeting</span> the new form owner against the element (or null if no
+   owner) as an argument.</p></li>
 
    <li><p>When the form owner of a <span>form-associated custom element</span> is <span
    data-x="concept-form-reset">reset</span>, its <code data-x="">formResetCallback</code> is
@@ -126263,9 +126265,10 @@ typedef <span>OnBeforeUnloadEventHandlerNonNull</span>? <dfn typedef>OnBeforeUnl
      <li><p>Let <var>location</var> be the location where the script body originated, as
      given by <var>eventHandler</var>'s <span data-x="event handler value">value</span>.</p></li>
 
-     <li><p>If <var>element</var> is not null and <var>element</var> has a
-     <span>form owner</span>, let <var>form owner</var> be that <span>form owner</span>.
-     Otherwise, let <var>form owner</var> be null.</p></li>
+     <li><p>If <var>element</var> is not null, <var>element</var> has a <span>form owner</span>,
+     and that <span>form owner</span>'s <span>root</span> is <var>element</var>'s
+     <span>root</span>, let <var>form owner</var> be that <span>form owner</span>. Otherwise, let
+     <var>form owner</var> be null.</p></li>
 
      <li><p>Let <var>settings object</var> be the <span>relevant settings object</span> of
      <var>document</var>.</p></li>

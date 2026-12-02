@@ -81050,7 +81050,7 @@ interface <dfn interface>ElementInternals</dfn> {
   undefined <span data-x="dom-ElementInternals-setFormValue">setFormValue</span>((<span>File</span> or <span data-x="idl-USVString">USVString</span> or <span>FormData</span>)? value,
                          optional (<span>File</span> or <span data-x="idl-USVString">USVString</span> or <span>FormData</span>)? state);
 
-  readonly attribute <span>HTMLFormElement</span>? <span data-x="dom-ElementInternals-form">form</span>;
+  readonly attribute <span>Element</span>? <span data-x="dom-ElementInternals-form">form</span>;
 
   undefined <span data-x="dom-ElementInternals-setValidity">setValidity</span>(optional <span>ValidityStateFlags</span> flags = {},
                         optional DOMString message,

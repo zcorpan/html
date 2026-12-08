@@ -31704,6 +31704,13 @@ interface <dfn interface>HTMLImageElement</dfn> : <span>HTMLElement</span> {
     <var>element</var>.</p>
    </li>
 
+   <li><p>If <var>localName</var> is <code data-x="attr-dim-width">width</code> or <code
+   data-x="attr-dim-height">height</code>, and <var>element</var> has a <code
+   data-x="attr-img-srcset">srcset</code> attribute or <var>element</var>'s <span>parent</span> is a
+   <code>picture</code> element, then count this as a <span data-x="relevant mutations">relevant
+   mutation</span> for <var>element</var>. This must set the <i>maybe omit events</i> flag for the
+   <span>update the image data</span> algorithm.</p></li>
+
    <li><p>If <var>localName</var> is not <code data-x="attr-img-loading">loading</code>, or
    <var>oldValue</var> and <var>value</var> are in the same <span>lazy loading attribute</span>
    state, or <var>value</var> is not in the <span data-x="attr-loading-eager-state">Eager</span>

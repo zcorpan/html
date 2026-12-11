@@ -10111,10 +10111,10 @@ interface <dfn interface>RadioNodeList</dfn> : <span>NodeList</span> {
   <div algorithm>
   <p>The <span>supported property names</span> consist of the non-empty values of all the <code
   data-x="attr-id">id</code> and <code data-x="attr-fe-name">name</code> attributes of all the
-  elements <span>represented by the collection</span>, in <span>tree order</span>, ignoring later
-  duplicates, with the <code data-x="attr-id">id</code> of an element preceding its <code
-  data-x="attr-fe-name">name</code> if it contributes both, they differ from each other, and neither is the
-  duplicate of an earlier entry.</p>
+  elements <span>represented by the collection</span>, in <span>shadow-including tree order</span>,
+  ignoring later duplicates, with the <code data-x="attr-id">id</code> of an element preceding its
+  <code data-x="attr-fe-name">name</code> if it contributes both, they differ from each other, and
+  neither is the duplicate of an earlier entry.</p>
   </div>
 
   <div algorithm>

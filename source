@@ -3537,6 +3537,7 @@ a.setAttribute('href', 'https://example.com/'); // change the content attribute 
      <li>The <dfn data-x-href="https://dom.spec.whatwg.org/#eventtarget-legacy-pre-activation-behavior">legacy-pre-activation behavior</dfn> hook</li>
      <li>The <dfn data-x-href="https://dom.spec.whatwg.org/#eventtarget-legacy-canceled-activation-behavior">legacy-canceled-activation behavior</dfn> hook</li>
      <li>The <dfn data-x="creating an event" data-x-href="https://dom.spec.whatwg.org/#concept-event-create">create an event</dfn> algorithm</li>
+     <li>The <dfn data-x-href="https://dom.spec.whatwg.org/#concept-event-constructor-ext">event constructing steps</dfn></li>
      <li var-scope>The <dfn data-x="concept-event-fire" data-x-href="https://dom.spec.whatwg.org/#concept-event-fire">fire an event</dfn> algorithm with its named arguments
              <dfn data-x="concept-event-fire-legacyTargetOverride" data-x-href="https://dom.spec.whatwg.org/#fire-an-event-legacytargetoverride"><var>legacyTargetOverride</var></dfn> and
              <dfn data-x="concept-event-fire-relatedTarget" data-x-href="https://dom.spec.whatwg.org/#fire-an-event-relatedtarget"><var>relatedTarget</var></dfn></li>
@@ -87244,29 +87245,23 @@ dictionary <dfn dictionary>ToggleEventInit</dfn> : <span>EventInit</span> {
 
   <div algorithm>
   <p>The <dfn attribute for="ToggleEvent"><code
-  data-x="dom-ToggleEvent-source">source</code></dfn> getter steps are:</p>
-
-  <ol>
-   <li><p>If <span>this</span>'s <span data-x="concept-event-relatedtarget">relatedTarget</span> is
-   non-null, then return <span>this</span>'s <span
-   data-x="concept-event-relatedtarget">relatedTarget</span>.</p></li>
-
-   <li><p>Return the result of <span data-x="dom-retarget">retargeting</span> <code
-   data-x="dom-ToggleEvent-source">source</code> against <span>this</span>'s <code
-   data-x="dom-Event-currentTarget">currentTarget</code>.</p></li>
-  </ol>
-
-  <p class="note">The user agent passes the source of the events it fires as the event's <span
-  data-x="concept-event-relatedtarget">relatedTarget</span>. Dispatch then retargets it for each
-  listener and sets it to null afterwards if <span data-x="shadow tree">shadow trees</span> are
-  involved. Events created by script never have a <span
-  data-x="concept-event-relatedtarget">relatedTarget</span>.</p>
+  data-x="dom-ToggleEvent-source">source</code></dfn> getter steps are to return <span>this</span>'s
+  <span data-x="concept-event-relatedtarget">relatedTarget</span>.</p>
   </div>
 
-  <p class="XXX"><a href="https://github.com/whatwg/dom/issues/1328">DOM standard issue #1328</a>
-  tracks how to better standardize associated event data in a way which makes sense on Events.
-  Currently an event attribute initialized to a value cannot also have a getter, and so an internal
-  slot (or map of additional fields) is required to properly specify this.</p>
+  <div algorithm>
+  <p>The <code>ToggleEvent</code> <span>event constructing steps</span>, given <var>event</var> and
+  <var>eventInitDict</var>, are to set <var>event</var>'s <span
+  data-x="concept-event-relatedtarget">relatedTarget</span> to <var>eventInitDict</var>["<code
+  data-x="dom-ToggleEventInit-source">source</code>"].</p>
+
+  <p class="note">The user agent passes the source of the events it fires as the event's <span
+  data-x="concept-event-relatedtarget">relatedTarget</span> too. Dispatch then retargets it for each
+  listener and sets it to null afterwards if <span data-x="shadow tree">shadow trees</span> are
+  involved. As with <code>FocusEvent</code>, an event whose <span
+  data-x="concept-event-relatedtarget">relatedTarget</span> retargets to its target is not
+  dispatched.</p>
+  </div>
 
   <p>A <dfn>toggle task tracker</dfn> is a <span>struct</span> which has:</p>
 
@@ -87317,29 +87312,23 @@ dictionary <dfn dictionary>CommandEventInit</dfn> : <span>EventInit</span> {
 
   <div algorithm>
   <p>The <dfn attribute for="CommandEvent"><code
-  data-x="dom-CommandEvent-source">source</code></dfn> getter steps are:</p>
-
-  <ol>
-   <li><p>If <span>this</span>'s <span data-x="concept-event-relatedtarget">relatedTarget</span> is
-   non-null, then return <span>this</span>'s <span
-   data-x="concept-event-relatedtarget">relatedTarget</span>.</p></li>
-
-   <li><p>Return the result of <span data-x="dom-retarget">retargeting</span> <code
-   data-x="dom-CommandEvent-source">source</code> against <span>this</span>'s <code
-   data-x="dom-Event-currentTarget">currentTarget</code>.</p></li>
-  </ol>
-
-  <p class="note">The user agent passes the source of the events it fires as the event's <span
-  data-x="concept-event-relatedtarget">relatedTarget</span>. Dispatch then retargets it for each
-  listener and sets it to null afterwards if <span data-x="shadow tree">shadow trees</span> are
-  involved. Events created by script never have a <span
-  data-x="concept-event-relatedtarget">relatedTarget</span>.</p>
+  data-x="dom-CommandEvent-source">source</code></dfn> getter steps are to return <span>this</span>'s
+  <span data-x="concept-event-relatedtarget">relatedTarget</span>.</p>
   </div>
 
-  <p class="XXX"><a href="https://github.com/whatwg/dom/issues/1328">DOM standard issue #1328</a>
-  tracks how to better standardize associated event data in a way which makes sense on Events.
-  Currently an event attribute initialized to a value cannot also have a getter, and so an internal
-  slot (or map of additional fields) is required to properly specify this.</p>
+  <div algorithm>
+  <p>The <code>CommandEvent</code> <span>event constructing steps</span>, given <var>event</var> and
+  <var>eventInitDict</var>, are to set <var>event</var>'s <span
+  data-x="concept-event-relatedtarget">relatedTarget</span> to <var>eventInitDict</var>["<code
+  data-x="dom-CommandEventInit-source">source</code>"].</p>
+
+  <p class="note">The user agent passes the source of the events it fires as the event's <span
+  data-x="concept-event-relatedtarget">relatedTarget</span> too. Dispatch then retargets it for each
+  listener and sets it to null afterwards if <span data-x="shadow tree">shadow trees</span> are
+  involved. As with <code>FocusEvent</code>, an event whose <span
+  data-x="concept-event-relatedtarget">relatedTarget</span> retargets to its target is not
+  dispatched.</p>
+  </div>
 
   <h3>Focus</h3>
 
